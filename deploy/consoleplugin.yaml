@@ -42,7 +42,7 @@ spec:
       value: /workspace/repos
     # Optional: restrict the scan to specific repo dir names (CSV) for perf.
     # - name: SPEC_REPOS
-    #   value: botnoc,agora,rules_postgres,rules_texlive,agentic_ide_runtime,spec,rules_lean
+    #   value: botnoc,agora,rules_postgres,agentic_ide_runtime,spec,rules_lean
     # Optional: index cache TTL in seconds (default 30). "Live" is bounded by this
     # plus the git-sync period.
     - name: SPEC_INDEX_TTL_SECS
