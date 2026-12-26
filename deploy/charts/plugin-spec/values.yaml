@@ -51,13 +51,14 @@ sourceSync:
   mountPath: /estate # -> SPEC_SOURCE_ROOT
   periodSeconds: 60
   depth: 1
-  # Default git token for PRIVATE repos (https clones as
-  # https://oauth2:<token>@host/...). A repo on a DIFFERENT forge overrides it
+  # Default git token for PRIVATE repos (git username oauth2). It is mounted as a
+  # file and read again for each fetch, so a rotated Secret takes effect without a
+  # restart. A repo on a DIFFERENT forge overrides it
   # with its own `tokenSecret` (see `repos` below).
   # Reuse the estate's EXISTING GitHub connection: `build-runner-github` is the
   # same token the build-runner clones the org's repos with (read access incl.
-  # private botnoc) — so spec doesn't need its own credential. (forge itself uses
-  # a GitHub App, which mints per-request tokens and isn't a static clone cred.)
+  # private botnoc) — so spec doesn't need its own credential. It is a
+  # GitHub App installation token that expires after an hour; a CronJob replaces it.
   # Override existingSecret for a different environment / a dedicated token.
   token:
     existingSecret: "build-runner-github"
@@ -71,9 +72,8 @@ sourceSync:
   # overrides it.
   #
   # ⛔ DO NOT ADD A REPO HERE WITHOUT A RUNTIME CONSUMER, AND NEVER WITH A
-  # `tokenSecret` THAT DOES NOT EXIST. A missing secretKeyRef is not a soft
-  # failure: it is CreateContainerConfigError, so git-sync cannot start, so the
-  # POD cannot start, so no new version of this plugin can roll at all. That has
+  # `tokenSecret` THAT DOES NOT EXIST. A missing Secret is not a soft
+  # failure: its volume cannot be mounted, so the POD cannot start, so no new version of this plugin can roll at all. That has
   # happened once already (see the RepoBuild in fastverk/deploy#448), and it went
   # unnoticed because the deploy was frozen when it landed.
   #
