@@ -29,15 +29,11 @@
 # modelled — so a textual match is a guaranteed false positive. The tactic of
 # the same name is already caught by layer 1.
 #
-# `axiom` is NOT banned. This repo declares 91 of them on purpose: the universe
-# of discourse is deliberately opaque (Spec/Universe.lean), and Spec/Predicates
-# states the predicates over it. Banning them would make the gate impossible to
-# turn on, and an un-turn-on-able gate is no gate.
-#
-# Instead the axiom base is RATCHETED. Every proof in this tree is relative to
-# those 91 statements, which are believed rather than proven — so what must not
-# happen is the set growing quietly. Adding an axiom is a real decision; it
-# should cost a line in lean/axiom_baseline.txt and be visible in review.
+# `axiom` is NOT banned outright; the axiom base is RATCHETED. This tree declares
+# none today. Every proof is relative to whatever axioms are declared, which are
+# believed rather than proven — so what must not happen is the set growing
+# quietly. Adding an axiom is a real decision; it should cost a line in
+# lean/axiom_baseline.txt and be visible in review.
 #
 # ⛔ `#print axioms` is NOT a gate — its output is informational and fails
 # nothing, which is the same class of mistake as the sorry itself.
@@ -110,7 +106,9 @@ if [ "$total" != "$expected_total" ]; then
   status=1
 fi
 
-for line in "${observed[@]}"; do
+# The `+` form because `observed` is normally empty, and bash before 4.4 (macOS
+# ships 3.2) calls expanding an empty array under `set -u` an unbound variable.
+for line in ${observed[@]+"${observed[@]}"}; do
   file=${line% *}
   count=${line#* }
   want=$(grep -E "^${file} " "$baseline" | awk '{print $2}')

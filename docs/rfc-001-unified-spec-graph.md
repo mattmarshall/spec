@@ -105,8 +105,9 @@ decomposer ──▶ spec ──▶ mycelium
     Lean, emitted to TTL via `Spec.Emit.TtlEmit` — the ontology is itself
     Lean-defined and proven);
   - the **one gate harness** (`kg.GateHarness` + `rdf/lint/semantic/*.rq`);
-  - the **Lean proofs** (`Spec.Kernel`, `Spec.Axioms`, `kg.lean.{GenerateProofs,
-    ValidateProofs, ProvenBySyncCheck}`);
+  - the **Lean proofs** (`Spec.Grounding`, `Spec.Compaction`,
+    `kg.lean.{GenerateProofs, ValidateProofs, ProvenBySyncCheck}`; `Spec.Kernel`
+    and `Spec.Axioms` were here until 0.10.0);
   - the **new deterministic projection kernel** (§5).
 - **`mycelium`** — promoted from Wikidata-accessor to the **grounding service**:
   implements a `GroundingService` interface *defined in spec* ("does IRI X
@@ -177,7 +178,7 @@ The novel contribution: a set of **deterministic, meaning-preserving graph
 transformations** that lower `E(G)` and are **machine-checked**. Per the chosen
 *hybrid* implementation:
 
-- **Lean-proven core** (`Spec.Kernel` / a new `Spec.Graph.Projection`): the
+- **Lean-proven core** (a new `Spec.Graph.Projection`): the
   *invariants* — each pass is (a) meaning-preserving (the quotient/rewrite admits
   a graph homomorphism back to the original modulo the collapsed symmetry) and
   (b) entropy-non-increasing (`E` after ≤ `E` before). These mirror `ratio`'s

@@ -39,7 +39,7 @@ document — applied to the `bazel_dep`s, where it was missing.
 
 module(
     name = "spec",
-    version = "0.9.0",
+    version = "0.10.0",
 )
 
 # ── FRAMEWORK deps: the surface consumers actually resolve ────────────────────
@@ -122,8 +122,7 @@ maven.install(
 use_repo(maven, "spec_maven")
 
 # Lean toolchain — backs the generic spec-framework modules under lean/
-# (Gnomon.Spec.{Universe,Predicates,Kernel,Axioms}, Gnomon.Corpus.Schema,
-# Gnomon.Emit.{TtlEmit,MdEmit}), lifted from the Gnomon repo. These import
+# (Spec.Corpus.*, Spec.Emit.*, Spec.Authoring.*, Spec.Logic.*, …). These import
 # nothing external (pure Lean 4 core), so the lake workspace declares no
 # requires. Toolchain version matches Gnomon's (v4.30.0-rc2) so the modules
 # compile identically whether built here or as srcs in an Gnomon lean_test.

@@ -14,7 +14,7 @@ them.
 modules. Consumers keep writing whichever module they actually depend on:
 
 ```python
-bazel_dep(name = "spec", version = "0.9.0")
+bazel_dep(name = "spec", version = "0.10.0")
 ```
 
 The nested registry-consumer smoke is a second module
@@ -22,7 +22,7 @@ The nested registry-consumer smoke is a second module
 and versions are **not** rewritten to a vehicle-wide number.
 
 Published framework identity lives in the root
-[`MODULE.bazel`](MODULE.bazel) (`module(name = "spec", version = "0.9.0")`).
+[`MODULE.bazel`](MODULE.bazel) (`module(name = "spec", version = "0.10.0")`).
 See [LEDGER.md](LEDGER.md) for every include / absorb / exclude row.
 
 ## Layout
@@ -32,7 +32,7 @@ spec/
   README.md                 # this file — spine vehicle
   LEDGER.md                 # every include / optional / absorb / exclude row
   AGENTS.md, .agents/       # coding-agent rules + skills (spec@spec-local plugin)
-  MODULE.bazel              # module(name = "spec", version = "0.9.0")
+  MODULE.bazel              # module(name = "spec", version = "0.10.0")
   tools/ledger-check.sh     # CI: LEDGER include dirs exist; excludes do not
   lean/                     # Lean spec libs + proof ratchet
   crank/                    # E(G)-descent harness
@@ -56,7 +56,7 @@ The published module is the **root** `spec` module. Tags stay repo-root
 `vX.Y.Z` and must match `module(version = ...)` in `MODULE.bazel`:
 
 ```
-v0.9.0
+v0.10.0
 ```
 
 Do not tag a vehicle-wide version that implies platform / desktop /
@@ -64,6 +64,15 @@ plugin-shell / contracts moved in lockstep. Do not rename `spec` to match
 the git repo layout of those other vehicles.
 
 The nested `spec_smoke_consumer` module is unpublished (`0.0.0`).
+
+### 0.10.0 is a breaking release
+
+`Spec.Universe`, `Spec.Predicates`, `Spec.Kernel` and `Spec.Axioms` are no
+longer part of `spec`, and the four `//lean:Spec/…` source labels for them are
+gone. They were Gnomon's domain model, not framework. A consumer that lists
+those labels in a `lean_test` needs its own copy of the files, or can stay on
+0.9.0. `kg.lean.GenerateProofs` still emits `import Spec.Axioms`, so
+its users must supply that module themselves.
 
 ## How to cut a release
 

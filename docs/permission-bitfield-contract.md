@@ -1,5 +1,9 @@
 # Exact permission comparison
 
+> Historical. The definitions, theorems and test described here were part of
+> `spec` through 0.9.0. They are Gnomon's domain model and were removed in
+> 0.10.0, which also took the axiom ratchet to 0.
+
 The framework's `PermissionBits` carrier remains `Nat`. The public
 `canonicalCheck` type remains unchanged, but the function is now defined as
 `decide ((current &&& required) = required)`. Its previous uninterpreted axiom
