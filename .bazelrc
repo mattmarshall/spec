@@ -59,16 +59,6 @@ build:linux --action_env=XDG_CACHE_HOME=/tmp/xdg-cache
 # honours TECTONIC_CACHE_DIR over the XDG lookup; this removes the guesswork.
 build:linux --action_env=TECTONIC_CACHE_DIR=/tmp/xdg-cache/Tectonic
 
-# crate_universe runs cargo inside a repository rule, so cargo's own git
-# transport is what fetches the private fastverk-plugin-crates deps. Telling it
-# to shell out to git instead means it uses whatever credentials git already has
-# — a developer's gh login locally, an App installation token in CI.
-#
-# `common` and not a CI flag: --repo_env is a COMMAND option, so it cannot be
-# passed in the startup-option position (that is what --nohome_rc is), and
-# putting it here means both places get it the same way.
-common --repo_env=CARGO_NET_GIT_FETCH_WITH_CLI=true
-
 # Native fleet CI: defining this profile avoids the build runner's stale
 # explicit-remote fallback. The scheduler property must exactly match the live
 # Boston RbeCluster worker platform (verified 2026-10-30). Runner CLI arguments

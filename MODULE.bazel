@@ -364,6 +364,8 @@ crate.from_cargo(
     manifests = [
         "//:Cargo.toml",
         "//services/spec:Cargo.toml",
+        "//services/spec-layout:Cargo.toml",
+        "//services/spec-mcp:Cargo.toml",
     ],
 )
 use_repo(crate, "crates")

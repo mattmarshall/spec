@@ -41,9 +41,9 @@ Interpret, do not just read exit codes:
 - **Consumer isolation.** The `console` CI job builds the Orchard consumer
   fixture and fails if the flagship `corpus_version` reaches the bundle or the
   reviewed corpus reaches `dist/client`. Treat either as a data leak, not a flake.
-- **Skipped is not green.** `//services/spec:spec_test` needs the private plugin
-  crates; if it was skipped, say so. `check_conformance.py` covers the constants
-  of the Rust rules, not their control flow.
+- **Skipped is not green.** If `//services/spec:spec_test` was skipped, say so.
+  `check_conformance.py` covers the constants of the Rust rules, not their
+  control flow.
 
 For a per-claim view (rung, stall, which gates name a claim, and each gate's
 population and status) build the corpus's claim report, e.g.

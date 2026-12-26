@@ -61,6 +61,10 @@ way the two implementations are.
 
 ### 3.1 The part that does not work yet, said plainly
 
+> **Fixed 2026-12-26.** The two private crates now live in this repository as
+> `services/spec-mcp` and `services/spec-layout`, so CI runs the Rust half on every
+> PR without a credential. The rest of this section is the record from before that.
+
 `//services/spec:spec_test` — where the Rust half runs — executes only when CI
 can mint a token for the private plugin crates. That step is `continue-on-error`
 and it has been skipping. On an ordinary PR the TypeScript half runs and the Rust

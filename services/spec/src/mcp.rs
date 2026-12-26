@@ -22,7 +22,7 @@ use std::sync::Arc;
 
 use axum::http::HeaderMap;
 use axum::Router;
-use fastverk_mcp::{McpServer, ToolFuture};
+use spec_mcp::{McpServer, ToolFuture};
 use serde_json::{json, Value};
 
 use crate::json as spec_json;

@@ -6,7 +6,7 @@
 # crate_universe (MODULE.bazel) consumes this workspace, and plain `cargo` builds
 # it too (for local iteration against a source tree via $SPEC_SOURCE_ROOT).
 [workspace]
-members = ["services/spec"]
+members = ["services/spec", "services/spec-layout", "services/spec-mcp"]
 resolver = "2"
 
 [workspace.package]
@@ -27,8 +27,12 @@ clap = { version = "4", features = ["derive", "env"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 # The DTO contract (proto/spec/v1) compiled to prost message types. v1 is
-# HTTP-only, so message types only — no tonic/gRPC server (deferred with the
-# fastverk-layout nav plane).
+# HTTP-only, so message types only.
 prost = "0.13"
 prost-types = "0.13"
 prost-build = "0.13"
+# gRPC transport for the servers: the nav plane (services/spec-layout) and the gate
+# plane, `spec.v1.Derivation` (services/spec).
+tonic = "0.12"
+tonic-build = "0.12"
+tokio-stream = "0.1"

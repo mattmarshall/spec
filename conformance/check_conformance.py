@@ -9,13 +9,11 @@ diverge silently — each keeps passing its own suite while they drift apart.
 `conformance/*.json` is the shared answer: one set of cases, executed by both.
 This file exists because that is necessary and NOT sufficient.
 
-    //services/spec:spec_test runs only when CI can mint a token for the private
-    plugin crates (.github/workflows/ci.yml, the `plugin` step, which is
-    continue-on-error and has been skipping).
+    //services/spec:spec_test needs a Rust toolchain and the crate registry, so a
+    laptop or a pre-commit hook rarely runs it, and until 2026-12-26 CI often
+    skipped it too.
 
-So on an ordinary PR only the TypeScript half actually executes the fixtures, and
-a divergence introduced on the Rust side is reported by nothing. This closes as
-much of that as can be closed with no Rust toolchain and no credential: it parses
+This closes as much of that as can be closed with no Rust toolchain: it parses
 the CONSTANTS out of both sources and re-derives every evaluation verdict from
 them, independently of either implementation.
 
@@ -24,8 +22,8 @@ them, independently of either implementation.
 ⚠ What it does NOT catch, stated plainly: this checks the data the rule is made
 of, not the code that reads it. Reordering the guards in `evaluation::check` so
 the zero-check becomes unreachable would leave every constant intact and pass
-here. Only //services/spec:spec_test catches that. This is a mitigation for that
-target being unrunnable, not a replacement for it.
+here. Only //services/spec:spec_test catches that. This is not a
+replacement for it.
 
 Needs nothing but the standard library, which is the point — it runs in CI, in a
 pre-commit hook, or on a laptop with no Bazel and no crate registry access.
