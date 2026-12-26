@@ -392,7 +392,7 @@ jobs:
   # dispatch — a PR can come from a fork, and a fork's
   # workflow requesting an OIDC token that assumes an ECR push role is a supply
   # chain hole with a green tick on it. The trust policy on fastverk-ecr-push
-  # allows `repo:fastverk/spec:*`, which does NOT distinguish a fork's PR from a
+  # allows every ref of mattmarshall/spec, which does NOT distinguish a fork's PR from a
   # merge, so the workflow has to.
   #
   # ⚠ `needs: gate` is load-bearing, not tidiness. Pushing an image built from a

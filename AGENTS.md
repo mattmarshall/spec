@@ -1,6 +1,6 @@
 # Working on spec
 
-`fastverk/spec` is the spec / corpus spine vehicle: Lean proofs, RDF ontology
+`mattmarshall/spec` is the spec / corpus spine vehicle: Lean proofs, RDF ontology
 and SPARQL gates, flagship corpora, the grounding console, and the Eve markup
 assistant. It publishes one Bazel module, `spec`. Read
 [the development rules](.agents/rules/development.md) before changing anything,

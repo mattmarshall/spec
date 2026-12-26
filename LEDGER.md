@@ -4,8 +4,8 @@ Provenance for every native spine include, every absorb, and every explicit
 exclude. This file is the source of truth for what belongs in this git vehicle.
 
 This vehicle's primary content is **native** to
-[`fastverk/spec`](https://github.com/fastverk/spec). It is **not** a
-subtree-import vehicle of sibling fastverk repos. Do not `git subtree add`
+[`mattmarshall/spec`](https://github.com/mattmarshall/spec). It is **not** a
+subtree-import vehicle of fastverk repos. Do not `git subtree add`
 platform, desktop, plugin-shell, contracts, tomato-bazel/rules, or their
 module directories into this tree.
 
@@ -43,17 +43,17 @@ Present in this repository. Not lockstepped with
 
 | Dir | Status | Source | SHA | `module(name)` | `module(version)` | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| lean | imported | native (`fastverk/spec`) | native | spec | 0.9.0 | Lean spec libs (`Spec.Kernel`, grounding write-door, compaction, authoring); `//lean:audit_proofs_test` is the sorry/axiom ratchet |
-| crank | imported | native (`fastverk/spec`) | native | spec | 0.9.0 | E(G)-descent harness (RFC-001b); belongs here, not on the platform vehicle |
-| rdf | imported | native (`fastverk/spec`) | native | spec | 0.9.0 | RDF ontology, SPARQL gates, authoring lint, `rdf/readmodel` queries |
-| corpus | imported | native (`fastverk/spec`) | native | spec | 0.9.0 | flagship corpora + gate data; the corpus directory is the corpus |
-| grounding | imported | native (`fastverk/spec`) | native | spec | 0.9.0 | `grounding_verified` + adversarial gate; `:provenBy` must resolve to a sorry-free Lean theorem |
-| console | imported | native (`fastverk/spec`) | native | spec | 0.9.0 | hosted grounding / authoring console (Next.js); not the desktop or plugin-shell vehicles |
-| agent | imported | native (`fastverk/spec`) | native | spec | 0.9.0 | Eve markup assistant (`preview_decomposition` / `read_corpus` / `propose_requirement`); not the private `fastverk/agents` fleet |
-| conformance | imported | native (`fastverk/spec`) | native | spec | 0.9.0 | shared JSON cases every implementation executes |
-| smoke | imported | native (`fastverk/spec`) | native | spec_smoke_consumer | 0.0.0 | nested Bazel module at `smoke/consumer`; pins published `spec` from the registry |
-| java | imported | native (`fastverk/spec`) | native | spec | 0.9.0 | Jena/RDF corpus toolkit (`kg.Loader`, gates, `kg.edit`) |
-| services | imported | native (`fastverk/spec`) | native | spec | 0.9.0 | Rust spec plugin + materialized readmodel payloads |
+| lean | imported | native (`mattmarshall/spec`) | native | spec | 0.9.0 | Lean spec libs (`Spec.Kernel`, grounding write-door, compaction, authoring); `//lean:audit_proofs_test` is the sorry/axiom ratchet |
+| crank | imported | native (`mattmarshall/spec`) | native | spec | 0.9.0 | E(G)-descent harness (RFC-001b); belongs here, not on the platform vehicle |
+| rdf | imported | native (`mattmarshall/spec`) | native | spec | 0.9.0 | RDF ontology, SPARQL gates, authoring lint, `rdf/readmodel` queries |
+| corpus | imported | native (`mattmarshall/spec`) | native | spec | 0.9.0 | flagship corpora + gate data; the corpus directory is the corpus |
+| grounding | imported | native (`mattmarshall/spec`) | native | spec | 0.9.0 | `grounding_verified` + adversarial gate; `:provenBy` must resolve to a sorry-free Lean theorem |
+| console | imported | native (`mattmarshall/spec`) | native | spec | 0.9.0 | hosted grounding / authoring console (Next.js); not the desktop or plugin-shell vehicles |
+| agent | imported | native (`mattmarshall/spec`) | native | spec | 0.9.0 | Eve markup assistant (`preview_decomposition` / `read_corpus` / `propose_requirement`); not the private `fastverk/agents` fleet |
+| conformance | imported | native (`mattmarshall/spec`) | native | spec | 0.9.0 | shared JSON cases every implementation executes |
+| smoke | imported | native (`mattmarshall/spec`) | native | spec_smoke_consumer | 0.0.0 | nested Bazel module at `smoke/consumer`; pins published `spec` from the registry |
+| java | imported | native (`mattmarshall/spec`) | native | spec | 0.9.0 | Jena/RDF corpus toolkit (`kg.Loader`, gates, `kg.edit`) |
+| services | imported | native (`mattmarshall/spec`) | native | spec | 0.9.0 | Rust spec plugin + materialized readmodel payloads |
 
 Also native (not a separate vehicle; not subtree-imported): `proto/`, `tools/`,
 `docs/`, `examples/`, `graph/`, `deck/`, `paper/`, `impact/`, `deploy/`,
@@ -153,7 +153,7 @@ They belong to other ship surfaces.
 
 ## Import method
 
-Do **not** subtree-import sibling fastverk repos into `fastverk/spec`.
+Do **not** subtree-import fastverk repos into `mattmarshall/spec`.
 
 ```sh
 # not this vehicle

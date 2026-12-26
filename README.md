@@ -1,4 +1,4 @@
-# fastverk/spec
+# mattmarshall/spec
 
 This repository is the **spec / corpus spine vehicle**: Lean, crank, RDF /
 readmodel, corpus gates, the grounding console, the Eve markup assistant, and
@@ -96,7 +96,7 @@ documented `module(name)` / `module(version)` rows disagree with
 
 ## Provenance
 
-Native. Not `git subtree add` from sibling fastverk repos. Do not squash
+Native. Not `git subtree add` from fastverk repos. Do not squash
 history to fake an import. Do not collapse platform / desktop / plugin-shell
 / contracts / tomato-bazel/rules into this tree.
 

@@ -83,7 +83,7 @@ sourceSync:
   # empty row.
   repos:
     - {name: botnoc, url: "https://github.com/fastverk/fastverk.git", subPath: services/botnoc}
-    - {name: spec, url: "https://github.com/fastverk/spec.git"}
+    - {name: spec, url: "https://github.com/mattmarshall/spec.git"}
     - {name: rules_lean, url: "https://github.com/tomato-bazel/rules_lean.git"}
     - {name: rules_postgres, url: "https://github.com/tomato-bazel/rules_postgres.git"}
     - {name: agora, url: "https://github.com/fastverk/agora.git"}

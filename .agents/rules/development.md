@@ -7,7 +7,7 @@
   (`smoke/consumer/`). Never rename either module or invent a vehicle-wide
   version. `LEDGER.md` is the source of truth for which top-level directories
   belong here; `tools/ledger-check.sh` enforces it.
-- Content is native. Do not `git subtree add` sibling fastverk repos, and do not
+- Content is native. Do not `git subtree add` fastverk repos, and do not
   create directories LEDGER.md lists as excluded (`platform`, `agents`, `rules`, …).
   `.agents/` (this plugin) is not the excluded `agents/` fleet; `agent/` is the
   Eve markup assistant, a product surface, not a coding-agent config.

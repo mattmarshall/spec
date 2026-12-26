@@ -14,7 +14,7 @@ edition = "2021"
 rust-version = "1.95.0"
 version = "0.0.1"
 license = "MIT"
-repository = "https://github.com/fastverk/spec"
+repository = "https://github.com/mattmarshall/spec"
 
 [workspace.dependencies]
 # HTTP facade (the surface the fastverk-web shell forwards to at /api/gw/spec/*).
