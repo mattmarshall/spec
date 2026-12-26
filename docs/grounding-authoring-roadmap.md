@@ -1,6 +1,6 @@
 # Grounding authoring — issue-ready roadmap
 
-Companion roadmap for [#54](https://github.com/fastverk/spec/issues/54). Each
+Companion roadmap for [#54](https://github.com/mattmarshall/spec/issues/54). Each
 section below is scoped to become one GitHub issue.
 
 ## The boundary

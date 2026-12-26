@@ -65,7 +65,7 @@ consequence, and the UI's job is to keep the overhead to the three points above.
 
 ## What exists vs. what is mocked
 
-| Surface | State in `fastverk/spec` |
+| Surface | State in `mattmarshall/spec` |
 |---|---|
 | Read-only table panels (Specs / Contracts / Proof Status) | **exists** — `services/spec/ui/panels.textproto` |
 | **The six authoring read-model table panels** | **exists, in the shipped bundle** — same file, merged (the shell fetches exactly one `panels.binpb`, so a second bundle would never be discovered) |
