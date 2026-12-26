@@ -88,7 +88,6 @@ sourceSync:
     - {name: rules_postgres, url: "https://github.com/tomato-bazel/rules_postgres.git"}
     - {name: agora, url: "https://github.com/fastverk/agora.git"}
     - {name: agentic_ide_runtime, url: "https://github.com/fastverk/agentic_ide_runtime.git"}
-    - {name: rules_texlive, url: "https://github.com/fastverk/rules_texlive.git"}
 
 # Restrict the scan to these repo dir names (CSV); empty = all synced dirs.
 specRepos: ""
