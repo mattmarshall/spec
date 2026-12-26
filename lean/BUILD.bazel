@@ -40,6 +40,16 @@ sh_test(
     ],
 )
 
+# The audit passing on a clean tree does not show that it can fail. This plants
+# each escape hatch in a scratch file and checks that it is rejected.
+sh_test(
+    name = "audit_proofs_selftest",
+    size = "small",
+    srcs = ["audit_proofs_selftest.sh"],
+    args = ["$(rootpath audit_proofs.sh)"],
+    data = ["audit_proofs.sh"],
+)
+
 filegroup(
     name = "lean_srcs",
     srcs = glob(
