@@ -6,10 +6,9 @@
  * to this file instead of to the fixtures defeats the entire arrangement — see
  * `conformance/README.md`.
  *
- * ⚠ This half runs unconditionally on every PR. The Rust half runs only when CI
- * can mint a token for the private plugin crates, which it frequently cannot. So
- * a green run here is NOT evidence that both implementations agree; it is
- * evidence that this one still satisfies the shared cases.
+ * ⚠ The Rust half runs in another CI job (//services/spec:spec_test). A green run
+ * here is NOT evidence that both implementations agree; it is evidence that this
+ * one still satisfies the shared cases.
  */
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";

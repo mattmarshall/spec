@@ -29,7 +29,11 @@ fastverk_plugin(
         "//proto/spec/v1:invariant.proto",
         "//proto/spec/v1:spec.proto",
     ],
-    deps = all_crate_deps(normal = True),
+    # all_crate_deps leaves out workspace members, so name them here.
+    deps = all_crate_deps(normal = True) + [
+        "//services/spec-layout",
+        "//services/spec-mcp",
+    ],
 )
 
 filegroup(

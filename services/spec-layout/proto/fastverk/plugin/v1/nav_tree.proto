@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+// meridian.ui.v1.NavTree — Rust-codegen mirror.
+//
+// NO-DRIFT MIRROR of meridian_schemas//proto:nav_tree.proto (v0.6.0), kept here
+// so botnoc-web's build.rs can prost-generate a typed NavTree with the hermetic
+// @protobuf//:protoc (the same pattern web uses for identity.proto), producing
+// the server-driven console navigation served at GET /api/shell. meridian_schemas
+// is deliberately Rust-free and its Rust bindings (meridian_uiview_core) are a
+// Bazel-only crate_universe target — depending on them would force botnoc-web out
+// of the cargo workspace, so we mirror the tiny contract here instead. Keep in
+// sync with the canonical proto; it is the source of truth.
+//
+// Two intentional, WIRE-COMPATIBLE deviations from the canonical proto:
+//   * the google.api.field_behavior annotations are dropped (doc-only; they don't
+//     affect the generated Rust structs, and dropping them avoids vendoring the
+//     annotation proto — matching identity.proto's import-free style);
+//   * the canonical `oneof target { panel_id | view_id }` is flattened to two
+//     optional fields at the SAME field numbers (4, 5). A oneof and two singular
+//     fields are binary-compatible on the wire, and flat fields serialize to clean
+//     proto3-JSON (`panelId` / `viewId`) for the browser rail builder.
+
+package fastverk.plugin.v1;
+
+// A hierarchical navigation structure: an ordered forest of nodes.
+message NavTree {
+  // Top-level sections, in display order.
+  repeated NavNode roots = 1;
+}
+
+// One node: a LEAF (sets panel_id or view_id) or a GROUP (has children).
+message NavNode {
+  // Stable routing/telemetry key (e.g. "builds", "builds.cache").
+  string id = 1;
+  // Display label (resolved copy).
+  string label = 2;
+  // Icon-seam key the host maps to a glyph (optional).
+  string icon = 3;
+  // Leaf target: id of a PanelDescriptor to render when activated.
+  string panel_id = 4;
+  // Leaf target: id of a ViewDescriptor to render when activated.
+  string view_id = 5;
+  // Child nodes — makes this a group (an expandable section).
+  repeated NavNode children = 6;
+  // For a group: expanded by default.
+  bool default_open = 7;
+  // Optional count/status pill after the label (e.g. "3").
+  string badge = 8;
+}

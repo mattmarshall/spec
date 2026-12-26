@@ -81,4 +81,4 @@
 - A change that touches the module's public surface (`rdf/*.bzl`, `rdf:authoring_vocab`,
   `MODULE.bazel` deps) must also pass the consumer smoke against this source:
   `(cd smoke/consumer && bazel --nohome_rc test //... --override_module=spec=$PWD/../..)`.
-- Report skipped coverage honestly (e.g. the private-crates `//services/spec:spec_test`).
+- Report skipped coverage honestly.

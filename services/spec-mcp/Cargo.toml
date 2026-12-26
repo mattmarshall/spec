@@ -1,0 +1,15 @@
+[package]
+name = "spec-mcp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Minimal MCP server surface (POST /mcp, JSON-RPC 2.0) for spec's operations."
+
+[dependencies]
+axum.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tracing.workspace = true

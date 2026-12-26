@@ -159,19 +159,18 @@ async fn main() -> Result<()> {
     tracing::info!(?http_addr, ?grpc_addr, "starting spec-server (HTTP + gRPC nav)");
 
     // The uniform plugin nav plane: spec's section subtree via
-    // meridian.ui.v1.LayoutService.GetNavTree (shared fastverk-layout crate). The
+    // fastverk.plugin.v1.LayoutService.GetNavTree (services/spec-layout). The
     // leaf ids match ui/panels.textproto (specs / contracts / status).
     let grpc = async move {
         Server::builder()
             .add_service(
-                fastverk_layout::StaticLayout::new(vec![
-                    fastverk_layout::leaf("specs", "Specs"),
-                    fastverk_layout::leaf("contracts", "Contracts"),
-                    fastverk_layout::leaf("status", "Proof Status"),
+                spec_layout::StaticLayout::new(vec![
+                    spec_layout::leaf("specs", "Specs"),
+                    spec_layout::leaf("contracts", "Contracts"),
+                    spec_layout::leaf("status", "Proof Status"),
                     // The RFC-002 authoring plane. Flat leaves, not a `group`:
-                    // `leaf` is the only constructor this plugin's pinned
-                    // fastverk-layout tag is known to carry, and nine leaves read
-                    // fine. Grouping is a follow-up, not a prerequisite.
+                    // this many leaves read fine. Grouping is a follow-up, not a
+                    // prerequisite.
                     //
                     // Order is deliberate — the three shipped index leaves keep
                     // their positions, then the authoring surfaces in the order
@@ -180,14 +179,14 @@ async fn main() -> Result<()> {
                     // with thousands of them a flat list is the least useful
                     // surface, and the point of the four above it is that you
                     // rarely need it.
-                    fastverk_layout::leaf("conflicts", "Conflicts"),
-                    fastverk_layout::leaf("envelopes", "Envelopes"),
-                    fastverk_layout::leaf("frontier", "Frontier"),
-                    fastverk_layout::leaf("disciplines", "Disciplines"),
-                    fastverk_layout::leaf("witness", "Witnesses"),
-                    fastverk_layout::leaf("claims", "Claims"),
-                    fastverk_layout::leaf("requirements", "Requirements"),
-                    fastverk_layout::leaf("workorders", "Fanout"),
+                    spec_layout::leaf("conflicts", "Conflicts"),
+                    spec_layout::leaf("envelopes", "Envelopes"),
+                    spec_layout::leaf("frontier", "Frontier"),
+                    spec_layout::leaf("disciplines", "Disciplines"),
+                    spec_layout::leaf("witness", "Witnesses"),
+                    spec_layout::leaf("claims", "Claims"),
+                    spec_layout::leaf("requirements", "Requirements"),
+                    spec_layout::leaf("workorders", "Fanout"),
                 ])
                 .with_panels(panels)
                 .into_server(),

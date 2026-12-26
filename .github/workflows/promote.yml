@@ -132,7 +132,7 @@ jobs:
       #
       # A PR opened with GITHUB_TOKEN does not trigger pull_request workflows, so
       # it would sit there with no CI. An installation token from the org's App
-      # does trigger them; ci.yml already mints one for the private crates. If
+      # does trigger them. If
       # the App is not installed on this repository the mint fails, and the
       # fallback is GITHUB_TOKEN plus an explicit dispatch of ci.yml on the
       # branch — its check runs attach to the same commit.
