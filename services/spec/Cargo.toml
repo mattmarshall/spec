@@ -28,17 +28,14 @@ tracing.workspace = true
 tracing-subscriber.workspace = true
 prost.workspace = true
 prost-types.workspace = true
-# The shared MCP tool-surface crate (POST /mcp) — spec's ops as MCP tools for the
-# console chat host. Consumed from the private plugin-crate home (cargo fetch needs
-# CARGO_NET_GIT_FETCH_WITH_CLI=true + gh/ssh auth).
-fastverk-mcp = { git = "https://github.com/fastverk/fastverk", rev = "a64751c0cc85f50151541fd21f267d1441f5d92e" }
-# The shared meridian LayoutService nav server — spec's nested nav subtree
-# (Specs / Contracts / Proof-Status) over gRPC, so the shell renders a proper
-# section instead of a flat leaf. Pure-Rust (pre-generated protos) at v0.0.2.
-fastverk-layout = { git = "https://github.com/fastverk/fastverk", rev = "875823d0eb321e91ff7e9038b766179e10a6afe1" }
+# The MCP tool surface (POST /mcp): spec's ops as MCP tools for the console chat host.
+spec-mcp = { path = "../spec-mcp" }
+# The LayoutService nav server: spec's nav subtree over gRPC, so the shell renders a
+# proper section instead of a flat leaf.
+spec-layout = { path = "../spec-layout" }
 # gRPC transport for the LayoutService server (the nav plane) and, since the gate
 # plane landed, the `spec.v1.Derivation` server this crate implements itself.
-tonic = "0.12"
+tonic.workspace = true
 # The loopback hop to the gate sidecar. hyper directly rather than reqwest: all
 # three are already in this lock via axum/tonic, so this adds no new transitive
 # tree — and the hop is one GET and one POST to 127.0.0.1, which is the amount of
@@ -65,4 +62,4 @@ sha2 = "0.10"
 prost-build.workspace = true
 # Service stubs for derivation.proto ONLY — see build.rs for why this does not
 # replace prost-build above.
-tonic-build = "0.12"
+tonic-build.workspace = true

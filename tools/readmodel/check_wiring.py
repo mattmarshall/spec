@@ -434,7 +434,7 @@ for panel_id, _svc, method, rows_field in authoring_panels:
 
 # every panel_id needs a nav leaf, or the shell falls back to client-side grouping
 rs_main = read(RS_MAIN)
-nav_leaves = re.findall(r'fastverk_layout::leaf\("([a-z_]+)"', rs_main)
+nav_leaves = re.findall(r'spec_layout::leaf\("([a-z_]+)"', rs_main)
 check(
     set(nav_leaves) == {p[0] for p in panels},
     f"{RS_MAIN}: nav leaves {sorted(nav_leaves)} != panel ids {sorted(p[0] for p in panels)}",

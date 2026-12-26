@@ -1,0 +1,120 @@
+syntax = "proto3";
+
+// fastverk.plugin.v1.LayoutService — the uniform fastverk plugin shape.
+//
+// RENAMED from `meridian.ui.v1` (crate 0.1.0). It was never that: it deviates from
+// the canonical contract in two ways, one deliberate and one not, and declaring
+// meridian's package while disagreeing with meridian's wire format is the actual
+// hazard. Under its own name both deviations are legal and legible.
+//
+//   1. DELIBERATE — the panel/view envelopes. Canonical GetPanel/GetView return
+//      typed PanelDescriptor/ViewDescriptor; this returns the descriptor as OPAQUE
+//      serialized meridian.ui.v1 bytes (the same bytes /panels.binpb carries) in
+//      PanelResponse/ViewResponse. Nothing in fastverk's Rust ever inspects a
+//      descriptor's internals — the browser decodes the ~49-message panel schema
+//      via inlined protobuf-es — so mirroring that schema into Rust would be pure
+//      ceremony. The PAYLOAD stays byte-identical canonical proto.
+//
+//   2. NOT DELIBERATE — GetPanelRequest/GetViewRequest have their field numbers
+//      TRANSPOSED against canonical (`context = 1, panel_id = 2` where canonical is
+//      `panel_id = 1, context = 2`). Both fields are wire type 2, so a canonical
+//      client and this server parse each other's tag-1 field with NO error and get
+//      garbage — `string` validates UTF-8, so one direction errors intermittently
+//      and the other yields a silently wrong value. It presents as flakiness, not
+//      as a protocol bug. The numbers are kept AS-IS here on purpose: changing them
+//      would break every deployed plugin, and under a distinct package they are no
+//      longer a claim about meridian's contract. The FQN, not the numbering, was
+//      the bug.
+//
+// A NOTE THAT WAS WRONG, corrected here because it is the reason the rename is
+// needed: this file used to say "botnoc is a closed loop (plugins <-> shell, both
+// on this mirror)", and inferred that the envelope therefore need not match
+// canonical. There is no closed loop. Plugins live in ~9 standalone repos, pin this
+// crate by git tag, ship as independent images, and are discovered at runtime by
+// k8s label — there is no moment at which the shell and the fleet change together.
+//
+// WHY THE RENAME UNBLOCKS MIGRATION. A gRPC method path is `/<package>.<Service>/
+// <Method>`, so the rename gives migrated plugins a DISTINCT path. The shell probes
+// `/fastverk.plugin.v1.LayoutService/*`: a migrated plugin answers; an unmigrated
+// one has never heard of the package and returns a clean, loud, per-plugin
+// UNIMPLEMENTED, so the shell falls back to the old path for that plugin alone.
+// Probing canonical instead would NOT work — legacy and canonical share the
+// identical path, so an unmigrated plugin answers with transposed wire rather than
+// rejecting the call. Once no plugin claims `meridian.ui.v1`, that FQN is free and
+// a real canonical surface can be added here with no collision.
+//
+// meridian_schemas remains the source of truth for the PAYLOAD types.
+
+package fastverk.plugin.v1;
+
+import "fastverk/plugin/v1/nav_tree.proto";
+
+// The host-implemented layout delivery service. A plugin serves its OWN section
+// subtree; botnoc aggregates the built-ins + each plugin's GetNavTree.
+service LayoutService {
+  // The navigation subtree this plugin contributes (its section: a group node
+  // whose children are the plugin's panels / tab groups).
+  rpc GetNavTree(GetNavTreeRequest) returns (NavTree);
+
+  // One panel, resolved per caller — replaces resolving a panel out of the static
+  // /panels.binpb bundle client-side. The response carries a serialized
+  // single-panel meridian.ui.v1.PanelBundle (opaque canonical bytes; the browser
+  // decodes it with the same protobuf-es decodeBundle it uses for /panels.binpb).
+  rpc GetPanel(GetPanelRequest) returns (PanelResponse);
+
+  // One composed page (multiple panels in a layout), per caller. The response
+  // carries a serialized meridian.ui.v1.ViewDescriptor (opaque canonical bytes).
+  // A view id that names a nav GROUP is synthesized into a tabbed view of that
+  // group's panels; the shell decodes the descriptor and renders the layout.
+  rpc GetView(GetViewRequest) returns (ViewResponse);
+
+  // Push nav changes: emits the current subtree immediately, then again whenever
+  // it changes for this caller. A static plugin emits once and holds the stream
+  // open; the shell bridges it to the browser as Server-Sent Events.
+  rpc WatchNavTree(GetNavTreeRequest) returns (stream NavTree);
+
+  // Push view changes (live dashboards): the current ViewDescriptor immediately,
+  // then on change. Same emit-once-then-hold semantics for a static plugin.
+  rpc WatchView(GetViewRequest) returns (stream ViewResponse);
+}
+
+// The neutral calling context. Modality + opaque host dimensions the plugin may
+// use to tailor its nav (role/entitlement/flags); meridian passes them through.
+message LayoutContext {
+  string surface = 1;                   // "web" | "tui" | "chat"
+  string locale = 2;                    // BCP-47, e.g. "en-US"
+  map<string, string> attributes = 3;   // opaque host dims (tenant/role/...)
+}
+
+message GetNavTreeRequest {
+  LayoutContext context = 1;
+}
+
+message GetPanelRequest {
+  LayoutContext context = 1;
+  // The PanelDescriptor id to resolve (matches a nav leaf's panel_id / a
+  // panel_id in the plugin's PanelBundle).
+  string panel_id = 2;
+}
+
+message PanelResponse {
+  // A serialized meridian.ui.v1.PanelBundle carrying exactly the one requested
+  // panel (opaque canonical bytes — see the service-level deviation note). The
+  // browser decodes it with its existing protobuf-es decodeBundle and renders
+  // panels[0]. Empty when the plugin ships no bundle.
+  bytes panel_bundle = 1;
+}
+
+message GetViewRequest {
+  LayoutContext context = 1;
+  // The view id to resolve (matches a nav leaf's view_id / a nav group id, which
+  // is synthesized into a tabbed view of that group's panels).
+  string view_id = 2;
+}
+
+message ViewResponse {
+  // A serialized meridian.ui.v1.ViewDescriptor (opaque canonical bytes — see the
+  // service-level deviation note). Its slots each embed a serialized
+  // PanelDescriptor. Empty when no such view/group exists.
+  bytes view_descriptor = 1;
+}

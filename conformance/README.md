@@ -44,15 +44,13 @@ function would satisfy every `same_address` group.
 
 ## `check_conformance.py` — why a third thing checks the other two
 
-`//services/spec:spec_test` runs only when CI can mint a token for the private
-plugin crates (`.github/workflows/ci.yml`, the `plugin` step, `continue-on-error:
-true`). It has been skipping. So "Rust and TypeScript both run the fixtures" is
-true and *not sufficient*: on a normal PR only the TypeScript half actually
-executes, and a divergence introduced on the Rust side would be reported by
-nothing.
+`//services/spec:spec_test` executes the Rust half in CI's `plugin` step. Until
+2026-12-26 that step needed a credential for two private crates and was often
+skipped, so a divergence introduced on the Rust side could be reported by nothing.
+The crates now live in this repository and the step always runs.
 
-`check_conformance.py` closes as much of that as can be closed without a Rust
-toolchain. It is stdlib-only Python in the idiom of
+`check_conformance.py` stays because it catches much of the same thing without a
+Rust toolchain. It is stdlib-only Python in the idiom of
 `tools/readmodel/check_wiring.py` — it regex-parses the *constants* out of the
 Rust and TypeScript sources and re-derives every `evaluation_cases.json` verdict
 from them independently. Deleting `"Examined"` from Rust's `POSITIVE`, or from
@@ -63,8 +61,7 @@ toolchain.
 of, not the code that reads it. A change to the control flow in
 `evaluation::check` — reordering the guards so the zero-check becomes
 unreachable, say — would leave the constants intact and pass. Only
-`//services/spec:spec_test` catches that, and it needs the credential fixed.
-Everything here is a mitigation for that being broken, not a replacement for it.
+`//services/spec:spec_test` catches that, and this is not a replacement for it.
 
 ## Running them
 
@@ -72,7 +69,7 @@ Everything here is a mitigation for that being broken, not a replacement for it.
 python3 conformance/check_conformance.py     # constants agree, verdicts re-derive
 bazel test //conformance:conformance_test    # the same, as a gate
 cd console && pnpm vitest run                # TypeScript executes the fixtures
-bazel test //services/spec:spec_test         # Rust executes them (needs the token)
+bazel test //services/spec:spec_test         # Rust executes them
 ```
 
 ## Adding a case

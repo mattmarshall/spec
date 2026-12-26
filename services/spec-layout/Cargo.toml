@@ -1,0 +1,24 @@
+[package]
+name = "spec-layout"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "LayoutService server: spec's navigation section and panels for the fastverk console."
+
+# No build.rs: the tonic/prost code is generated once and checked in
+# (src/proto_gen.rs). proto/ is the contract, and tests/codegen_freshness.rs
+# fails when the two disagree.
+
+[dependencies]
+tonic.workspace = true
+prost.workspace = true
+# The Watch* server streams (emit the current value, then hold the stream open).
+tokio.workspace = true
+tokio-stream.workspace = true
+
+# tonic-build is only for tests/codegen_freshness.rs, which needs protoc.
+[dev-dependencies]
+tonic-build.workspace = true
