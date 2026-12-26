@@ -24,11 +24,11 @@ package(default_visibility = ["//visibility:public"])
 #      directions: the probe now FAILS, and the tree still passes without it.
 #   2. This audit, for what the option cannot see, plus the axiom ratchet.
 #
-# On the ratchet: this tree declares 91 axioms ON PURPOSE — the universe of
-# discourse is opaque by design. Banning them (as the same gate does in agora)
-# would make this impossible to turn on. What must not happen is the trusted
-# base growing quietly, so the counts live in axiom_baseline.txt and a change
-# there is a visible decision.
+# On the ratchet: this tree declares no axioms. Until 0.10.0 it held 91, all of
+# them Gnomon's domain model, which has left this repo. The check stays a
+# ratchet rather than a ban: what must not happen is the trusted base growing
+# quietly, so the counts live in axiom_baseline.txt and a change there is a
+# visible decision.
 sh_test(
     name = "audit_proofs_test",
     size = "small",
@@ -62,14 +62,10 @@ filegroup(
 # consumers (Gnomon's lean_test targets) list them in their own `srcs` —
 # rules_lean shares Lean source at the file level, not via a LeanInfo provider
 # (same pattern as @rules_postgres//lean). The namespace is neutral `Spec.*`
-# (Spec.{Universe,Predicates,Kernel,Axioms}, Spec.Emit.{TtlEmit,MdEmit},
-# Spec.Corpus.Schema) so any consumer can ground its own corpus on the kernel
-# without inheriting an `Gnomon`-specific name.
+# (Spec.Corpus.Schema, Spec.Emit.{TtlEmit,MdEmit}, Spec.Authoring.*) so any
+# consumer can use it without inheriting a product-specific name. A consumer's
+# own domain model (its axioms and predicates) belongs in the consumer's repo.
 exports_files([
-    "Spec/Universe.lean",
-    "Spec/Predicates.lean",
-    "Spec/Kernel.lean",
-    "Spec/Axioms.lean",
     "Spec/Corpus/Schema.lean",
     "Spec/Corpus/Inference.lean",
     "Spec/Emit/TtlEmit.lean",
@@ -112,13 +108,6 @@ lean_test(
 lean_test(
     name = "spec_framework_test",
     srcs = [
-        "Spec/Universe.lean",
-        "Spec/Predicates.lean",
-        "Spec/Kernel.lean",
-        "Spec/Axioms.lean",
-        "Spec/AdmissionCheck.lean",
-        "Spec/ManifestNameCheck.lean",
-        "Spec/PermissionBitfieldCheck.lean",
         "Spec/Corpus/Schema.lean",
         "Spec/Corpus/Inference.lean",
         "Spec/Emit/TtlEmit.lean",
@@ -132,20 +121,6 @@ lean_test(
         "Spec/FrameworkCheck.lean",
     ],
     entry = "Spec/FrameworkCheck.lean",
-)
-
-# Actual source-backed validity/admission consequences. The positive witness
-# and conflicting pair use the exported APIs, independently of backend policy.
-lean_test(
-    name = "admission_test",
-    srcs = [
-        "Spec/Universe.lean",
-        "Spec/Predicates.lean",
-        "Spec/Kernel.lean",
-        "Spec/Axioms.lean",
-        "Spec/AdmissionCheck.lean",
-    ],
-    entry = "Spec/AdmissionCheck.lean",
 )
 
 # ─── The door ────────────────────────────────────────────────────────────────
@@ -170,7 +145,7 @@ lean_test(
     # order given and each module needs its imports' `.olean` to exist already;
     # sorted-by-name gives "object file Spec/Authoring/Proposal.olean … does not
     # exist", which reads like a missing file rather than a wrong order. Same
-    # reason :spec_framework_test lists Universe before Predicates.
+    # reason :spec_framework_test lists Schema before Inference.
     srcs = [
         "Spec/Authoring/Op.lean",
         "Spec/Authoring/Proposal.lean",
@@ -215,30 +190,4 @@ sh_binary(
         "rdf/ontology/tier.ttl",
     ],
     data = [":tier_ttl_generated"],
-)
-
-lean_test(
-    name = "manifest_name_test",
-    srcs = [
-        "Spec/Universe.lean",
-        "Spec/Predicates.lean",
-        "Spec/Kernel.lean",
-        "Spec/Axioms.lean",
-        "Spec/ManifestNameCheck.lean",
-    ],
-    entry = "Spec/ManifestNameCheck.lean",
-)
-
-
-# Exact comparison, with distinct declared-level and raw-carrier populations.
-lean_test(
-    name = "permission_bitfield_test",
-    srcs = [
-        "Spec/Universe.lean",
-        "Spec/Predicates.lean",
-        "Spec/Kernel.lean",
-        "Spec/Axioms.lean",
-        "Spec/PermissionBitfieldCheck.lean",
-    ],
-    entry = "Spec/PermissionBitfieldCheck.lean",
 )

@@ -2,13 +2,8 @@
 # Every theorem in //lean is relative to these. Growing the list is a real
 # decision — //lean:audit_proofs_test fails until this file agrees.
 #
-# Why they exist: Spec/Universe.lean models the universe of discourse as
-# OPAQUE types, and Spec/Predicates.lean states the predicates over them.
-# Formalizing the runtime instead would be months of work; axiomatizing it
-# makes the axioms structurally manipulable, which is the point.
+# It is empty: every theorem here is proved with no axiom declared in this
+# tree. To add one, write a `lean/Spec/<File>.lean <count>` line, raise TOTAL,
+# and say why in the same commit.
 
-lean/Spec/Kernel.lean 3
-lean/Spec/Predicates.lean 61
-lean/Spec/Universe.lean 27
-
-TOTAL 91
+TOTAL 0
