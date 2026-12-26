@@ -56,9 +56,28 @@ done
 
 status=0
 
-# Strip block comments and line comments before matching, so prose that merely
-# DISCUSSES sorry (this repo's docstrings do, repeatedly) does not trip the gate.
-strip() { perl -0777 -pe 's{/-.*?-/}{}gs; s{--.*$}{}gm' "$1"; }
+# Strip comments before matching, so prose that merely DISCUSSES sorry (this
+# repo's docstrings do, repeatedly) does not trip the gate. Strings are matched
+# too, but only so a `/-` or `--` inside one is not taken for a comment, which
+# would hide the code after it. They stay in the output, because an interpolated
+# string can contain a term. Lean block comments nest.
+LEAN_TOKENS='
+  (?<comment> (?<block> /- (?: [^-/]++ | (?&block) | (?!-/) . )*+ -/ ) | --[^\n]* )
+  | (?<string> (?<!\w)r(?<h>\#*)".*?"\k<h> | "(?:\\.|[^"\\]++)*+" | (?<![\w\x27])\x27\\?"\x27 )
+'
+strip() {
+  LEAN_TOKENS="$LEAN_TOKENS" perl -0777 -pe \
+    's{$ENV{LEAN_TOKENS}}{defined $+{comment} ? " " : $&}gesx' "$1"
+}
+
+# `axiom` is a reserved word, so outside comments and strings it can only be a
+# declaration. Count the word wherever it stands: `private axiom`, `@[simp] axiom`
+# and an `axiom` whose name is on the next line all grow the trusted base, and a
+# match on the start of a line misses them.
+count_axioms() {
+  LEAN_TOKENS="$LEAN_TOKENS" perl -0777 -ne \
+    's{$ENV{LEAN_TOKENS}}{ }gsx; my $n = () = /(?<![A-Za-z_])axiom(?![A-Za-z0-9_\x27])/g; print $n' "$1"
+}
 
 # ── 1. escape hatches ────────────────────────────────────────────────────────
 for f in "${srcs[@]}"; do
@@ -93,7 +112,11 @@ fi
 total=0
 declare -a observed=()
 for f in "${srcs[@]}"; do
-  n=$(strip "$f" | grep -cE '^[[:space:]]*axiom[[:space:]]' || true)
+  if ! n=$(count_axioms "$f") || [ -z "$n" ]; then
+    echo "FAIL  $f  could not be scanned for axioms"
+    status=1
+    continue
+  fi
   if [ "$n" -gt 0 ]; then
     # Paths arrive as runfiles-relative; compare on the repo-relative tail.
     rel="lean/${f#*lean/}"
