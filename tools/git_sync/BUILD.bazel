@@ -1,0 +1,11 @@
+load("@rules_python//python:defs.bzl", "py_test")
+
+# The plugin-spec chart's git-sync loop, run against a local git server whose
+# token changes while the loop is running.
+py_test(
+    name = "git_sync_test",
+    size = "small",
+    srcs = ["git_sync_test.py"],
+    args = ["$(rootpath //:deploy/charts/plugin-spec/files/git-sync.sh)"],
+    data = ["//:deploy/charts/plugin-spec/files/git-sync.sh"],
+)

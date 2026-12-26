@@ -17,4 +17,6 @@ exports_files([
     # lists. Those are package lists, not //..., so a gate can be added and never
     # run — the same class of gap as a test wired to nothing.
     ".github/workflows/ci.yml",
+    # The chart has no BUILD file. //tools/git_sync runs this script.
+    "deploy/charts/plugin-spec/files/git-sync.sh",
 ])
