@@ -347,6 +347,8 @@
     "https://registry.tbzl.dev/modules/rules_swift/2.1.1/MODULE.bazel": "not found",
     "https://registry.tbzl.dev/modules/rules_swift/2.4.0/MODULE.bazel": "not found",
     "https://registry.tbzl.dev/modules/rules_swift/3.1.2/MODULE.bazel": "not found",
+    "https://registry.tbzl.dev/modules/spec/0.10.0/MODULE.bazel": "5e7c399f64c03e2bc97666b5f814da8d44fbcac6867ef3bb8ed342b34d35c807",
+    "https://registry.tbzl.dev/modules/spec/0.10.0/source.json": "df0c8d71bfbe429f96746e752a38bebd899d3a2da69f94d719515a9e129f7f82",
     "https://registry.tbzl.dev/modules/stardoc/0.5.1/MODULE.bazel": "not found",
     "https://registry.tbzl.dev/modules/stardoc/0.5.3/MODULE.bazel": "not found",
     "https://registry.tbzl.dev/modules/stardoc/0.7.0/MODULE.bazel": "not found",
