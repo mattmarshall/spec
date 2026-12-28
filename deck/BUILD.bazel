@@ -16,6 +16,7 @@ package(default_visibility = ["//visibility:public"])
 #   bazel build //deck:crank001  ->  bazel-bin/deck/crank001.pdf
 tectonic_pdf(
     name = "crank001",
+    bundle = "//tools/tex_bundle:bundle",
     main = "main.tex",
     srcs = glob(["figures/*.tex"]) + [
         "//graph:crystal_tikz",

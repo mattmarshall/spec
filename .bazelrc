@@ -34,31 +34,6 @@ common --enable_platform_specific_config
 build:linux --host_linkopt=-Wl,--no-gc-sections
 build:linux --linkopt=-Wl,--no-gc-sections
 
-# tectonic resolves fonts through fontconfig on Linux, and fontconfig needs a
-# writable cache directory. Inside the sandbox it has none, reports
-#
-#   Fontconfig error: No writable cache directories
-#
-# and then cannot find the Latin Modern OpenType face the `article` document
-# class asks for, failing with:
-#
-#   size11.clo:54: Font TU/lmr/m/n/10.95=[lmroman10-regular]:mapping=tex-text
-#   not loadable: Metric (TFM) file or installed font not found
-#
-# //deck (beamer) is unaffected because it never takes that lookup path, which
-# is exactly why this looked like a per-document LaTeX problem and is not one.
-# `\usepackage{lmodern}` was tried on the failing documents and does NOT fix it.
-#
-# Linux only, and invisible until this repo had CI at all.
-build:linux --sandbox_add_mount_pair=/tmp
-build:linux --action_env=XDG_CACHE_HOME=/tmp/xdg-cache
-# ⚠ Named explicitly as well. CI caches /tmp/xdg-cache/Tectonic across runs
-# (ci.yml), and on 2026-08-20 two consecutive runs restored a 404-byte — empty —
-# cache after Tectonic had compiled all three documents, i.e. the bundle was
-# being written somewhere else and fetched from the CDN every run. Tectonic
-# honours TECTONIC_CACHE_DIR over the XDG lookup; this removes the guesswork.
-build:linux --action_env=TECTONIC_CACHE_DIR=/tmp/xdg-cache/Tectonic
-
 # Native fleet CI: defining this profile avoids the build runner's stale
 # explicit-remote fallback. The scheduler property must exactly match the live
 # Boston RbeCluster worker platform (verified 2026-10-30). Runner CLI arguments

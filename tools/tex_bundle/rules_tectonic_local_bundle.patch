@@ -1,0 +1,71 @@
+diff --git a/tectonic/private/tectonic_pdf.bzl b/tectonic/private/tectonic_pdf.bzl
+--- a/tectonic/private/tectonic_pdf.bzl
++++ b/tectonic/private/tectonic_pdf.bzl
+@@ -22,6 +22,10 @@
+     intermediate_base = ctx.file.main.basename.rsplit(".", 1)[0]
+ 
+     inputs = [ctx.file.main] + ctx.files.srcs
++
++    bundle_arg = ""
++    if ctx.file.bundle:
++        bundle_arg = ' --bundle "$EXEC/{}" --only-cached'.format(ctx.file.bundle.path)
+ 
+     # Build a sequence of stage commands. For each input, mirror its
+     # workspace-relative path inside $STAGE so all relative includes
+@@ -51,14 +55,14 @@
+         'TECTONIC="$EXEC/{}"'.format(info.tectonic.path),
+         'OUT_PDF="$EXEC/{}"'.format(out_pdf.path),
+         'cd "$STAGE/{}"'.format(main_sp_dir),
+-        '"$TECTONIC" -X compile --outdir . --keep-logs "{}"'.format(main_basename),
++        '"$TECTONIC" -X compile --outdir . --keep-logs{} "{}"'.format(bundle_arg, main_basename),
+         'mv "{}.pdf" "$OUT_PDF"'.format(intermediate_base),
+     ])
+ 
+     ctx.actions.run_shell(
+         command = cmd,
+         tools = [info.tectonic],
+-        inputs = inputs,
++        inputs = inputs + ([ctx.file.bundle] if ctx.file.bundle else []),
+         outputs = [out_pdf],
+         mnemonic = "TectonicPdf",
+         progress_message = "Compiling %{label} with tectonic",
+@@ -71,6 +75,11 @@
+ tectonic_pdf = rule(
+     implementation = _tectonic_pdf_impl,
+     attrs = {
++        "bundle": attr.label(
++            allow_single_file = [".zip"],
++            doc = "Optional local ZIP bundle of TeX resources, declared as an " +
++                  "action input and used without network access.",
++        ),
+         "main": attr.label(
+             allow_single_file = [".tex"],
+             mandatory = True,
+diff --git a/tectonic/private/tex_paper.bzl b/tectonic/private/tex_paper.bzl
+--- a/tectonic/private/tex_paper.bzl
++++ b/tectonic/private/tex_paper.bzl
+@@ -82,7 +82,8 @@
+         sections,
+         bibliography = None,
+         extra_srcs = None,
+-        visibility = None):
++        visibility = None,
++        bundle = None):
+     """Compose a paper PDF from typed section fragments.
+ 
+     Args:
+@@ -100,6 +101,7 @@
+                   aren't already wired through `tex_section.extra_srcs`
+                   or `tex_section.lean_emits`.
+       visibility: standard bazel visibility for the PDF target.
++      bundle: optional local TeX ZIP bundle, forwarded to tectonic_pdf.
+     """
+     wrapper_target = name + "_wrapper"
+     _tex_paper_wrapper(
+@@ -128,5 +130,6 @@
+         name = name,
+         main = ":" + wrapper_target,
+         srcs = srcs,
++        bundle = bundle,
+         visibility = visibility,
+     )

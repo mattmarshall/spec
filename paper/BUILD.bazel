@@ -10,6 +10,7 @@ package(default_visibility = ["//visibility:public"])
 #   bazel build //paper:crystallization  ->  bazel-bin/paper/crystallization.pdf
 tectonic_pdf(
     name = "crystallization",
+    bundle = "//tools/tex_bundle:bundle",
     main = "main.tex",
     srcs = glob(["figures/*.tex"]),
 )
