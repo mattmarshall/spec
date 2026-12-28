@@ -118,11 +118,10 @@ fork code or turn on `pull_request_target` to evade that requirement.
 
 ## Known-flaky, not your change
 
-* **"warm the tectonic cache" fails with 429** — the LaTeX bundle CDN
-  (`fullyjustified.net`) rate-limiting the org, not the PR. Reruns *feed* the
-  limiter; back off before retrying. The Actions cache added in #62 converges
-  across attempts because a partial download is still saved, but the cache is
-  branch-scoped, so `main` starts cold until one run gets through.
+* **A failed download of `tlextras-2022.0r0.tar`**: the LaTeX resources for
+  `//paper`, `//deck` and `//impact` come from `data1.fullyjustified.net`, which
+  has answered 429 to bursts of runs. Bazel fetches the file once, by checksum,
+  and the repository cache keeps it; back off before retrying.
 * **A network error naming `registry.tbzl.dev`** in the consumer job is the
   Fastly CDN, not the release. Bazel only falls through registries on a 404, so
   a mirror second in line would not absorb an outage.

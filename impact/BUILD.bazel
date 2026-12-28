@@ -9,5 +9,6 @@ package(default_visibility = ["//visibility:public"])
 #   bazel build //impact:needle  ->  bazel-bin/impact/needle.pdf
 tectonic_pdf(
     name = "needle",
+    bundle = "//tools/tex_bundle:bundle",
     main = "needle.tex",
 )

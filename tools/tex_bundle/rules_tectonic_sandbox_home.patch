@@ -1,0 +1,27 @@
+--- a/tectonic/private/tectonic_pdf.bzl
++++ b/tectonic/private/tectonic_pdf.bzl
+@@ -26,7 +26,12 @@
+     # Build a sequence of stage commands. For each input, mirror its
+     # workspace-relative path inside $STAGE so all relative includes
+     # in the .tex resolve uniformly.
+-    stage_lines = ['STAGE=$(mktemp -d) && EXEC=$(pwd)']
++    stage_lines = [
++        "STAGE=$(mktemp -d) && EXEC=$(pwd)",
++        "trap 'rm -rf \"$STAGE\"' EXIT",
++        "export HOME=\"$STAGE/.home\" XDG_CACHE_HOME=\"$STAGE/.cache\" XDG_CONFIG_HOME=\"$STAGE/.config\"",
++        "mkdir -p \"$HOME\" \"$XDG_CACHE_HOME\" \"$XDG_CONFIG_HOME\"",
++    ]
+     seen_dirs = {}
+     for inp in inputs:
+         sp = inp.short_path
+@@ -57,8 +62,8 @@
+         outputs = [out_pdf],
+         mnemonic = "TectonicPdf",
+         progress_message = "Compiling %{label} with tectonic",
+-        # Tectonic touches HOME for its bundle cache; pass through so
+-        # the user's existing cache is reused across invocations.
++        # Inherit tool lookup, but isolate cache/config writes in the staging directory.
++        # A developer HOME may not exist or be writable on a remote worker.
+         use_default_shell_env = True,
+     )
+     return [DefaultInfo(files = depset([out_pdf]))]

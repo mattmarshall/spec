@@ -1,0 +1,37 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_test")
+
+package(default_visibility = ["//visibility:public"])
+
+# The LaTeX resources //paper, //deck and //impact compile against, as an
+# ordinary build input. Tectonic otherwise downloads them while it runs, which a
+# build step without a network (Roma's, on the fleet) cannot do.
+
+exports_files([
+    "rules_tectonic_local_bundle.patch",
+    "rules_tectonic_sandbox_home.patch",
+])
+
+py_binary(
+    name = "archive_to_zip",
+    srcs = ["archive_to_zip.py"],
+)
+
+# ZIP retains the upstream snapshot's case-distinct filenames on every host.
+genrule(
+    name = "bundle",
+    srcs = ["@paper_tex_archive//file"],
+    outs = ["texlive-v33.zip"],
+    cmd = "$(execpath :archive_to_zip) --archive $(execpath @paper_tex_archive//file) --output $@",
+    tools = [":archive_to_zip"],
+)
+
+py_test(
+    name = "archive_to_zip_test",
+    size = "small",
+    srcs = [
+        "archive_to_zip.py",
+        "archive_to_zip_test.py",
+    ],
+    imports = ["."],
+    main = "archive_to_zip_test.py",
+)

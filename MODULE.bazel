@@ -207,6 +207,32 @@ register_toolchains(
     dev_dependency = True,
 )
 
+# 0.2.0 lets Tectonic download its LaTeX resources during the build. The patches
+# add a `bundle` attribute that takes them as a declared input, and give every
+# run its own HOME and cache directories. Overrides apply only when spec is the
+# root module, so consumers are unaffected.
+single_version_override(
+    module_name = "rules_tectonic",
+    patch_strip = 1,
+    patches = [
+        "//tools/tex_bundle:rules_tectonic_sandbox_home.patch",
+        "//tools/tex_bundle:rules_tectonic_local_bundle.patch",
+    ],
+    version = "0.2.0",
+)
+
+# The complete resource bundle for Tectonic's v33 format, fetched once by Bazel
+# and pinned by checksum. //tools/tex_bundle converts it to the ZIP Tectonic reads.
+http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")
+
+http_file(
+    name = "paper_tex_archive",
+    dev_dependency = True,
+    downloaded_file_path = "tlextras-2022.0r0.tar",
+    sha256 = "425685e124746c15ba9bb8e0596bdaad98fce886afa347fbcf9ec0e9acd7fe79",
+    urls = ["https://data1.fullyjustified.net/tlextras-2022.0r0.tar"],
+)
+
 # Graph rendering: rules_graphviz renders the authored .dot spec-graph figures
 # (//graph) hermetically (WASM graphviz under a bun runtime — no host `dot`) to
 # SVG, the canonical web-/SPARQL-regenerable render, and to `plain`, which
