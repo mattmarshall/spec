@@ -94,7 +94,7 @@ maven.install(
     fetch_sources = False,
     # Pinned so the fetch REPLAYS a lockfile instead of resolving. Coursier runs
     # as a repository rule, i.e. outside the build's Java toolchain, so the
-    # `remotejdk_21` pin in .bazelrc never reaches it and `--repo_env=JAVA_HOME`
+    # `remotejdk_25` pin in .bazelrc never reaches it and `--repo_env=JAVA_HOME`
     # only forwards whatever the ambient environment happens to have. On a build
     # image with no JDK on PATH that resolution fails with "Unable to locate a
     # Java Runtime" — which is why `fastverk/build` was red on main and #16/#17
