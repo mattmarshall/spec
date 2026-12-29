@@ -94,7 +94,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
 
       - uses: bazel-contrib/setup-bazel@0.9.1
         with:
@@ -146,7 +146,7 @@ jobs:
   # full gate suite over spec's own negative-control fixture across the repo
   # boundary.
   #
-  #   * No setup-java: the smoke's .bazelrc pins hermetic remotejdk_21, same as
+  #   * No setup-java: the smoke's .bazelrc pins hermetic remotejdk_25, same as
   #     the real consumer. If this job ever says "Unable to locate a Java
   #     Runtime", the smoke's .bazelrc lost its Java pins — do not fix it by
   #     adding setup-java here, which would hide exactly that regression from
