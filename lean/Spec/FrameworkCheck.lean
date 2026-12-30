@@ -20,3 +20,33 @@ import Spec.Logic.InferenceRulesProofs
 -- `declaration uses 'sorry'` into a hard error; //lean:audit_proofs_test asserts
 -- every source still carries it, so it cannot be removed one file at a time.
 set_option warningAsError true
+
+/-! `RuleFields` has no user in this tree, so this checks the way consumers use
+it: with their own action and scope types, and extended with their own field. -/
+namespace Spec.FrameworkCheck
+
+open Spec.Corpus.Schema
+
+private inductive Action where
+  | reportConflict
+  deriving DecidableEq, Repr
+
+private inductive Scope where
+  | read | write
+  deriving DecidableEq, Repr
+
+private structure ExtendedFields extends RuleFields Action Scope where
+  restates : Option String := none
+  deriving Repr
+
+private def rules : List ExtendedFields := [
+  { statement := "b0", action := .reportConflict },
+  { statement := "b1", action := .reportConflict, appliesTo := [.write]
+    diagnosticCodes := ["X0001"], invariantId := some "one-location"
+    restates := some "b0" }
+]
+
+example : rules.map (·.appliesTo) = [[], [.write]] := rfl
+example : rules.map (·.invariantId) = [none, some "one-location"] := rfl
+
+end Spec.FrameworkCheck
