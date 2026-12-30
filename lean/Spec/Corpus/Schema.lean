@@ -164,6 +164,30 @@ structure NormativeStatement where
   tier : Tier := .Structural
   deriving Repr
 
+/-- The typed content of one `NormativeStatement`, for a corpus that keeps a
+    rule's meaning as data and generates its `predicate` sentence. The modality
+    stays on the statement.
+
+    A corpus supplies its own `Action` (what a rule requires, permits, or
+    forbids) and `Scope` (what a rule can be limited to, such as HTTP methods),
+    normally as inductives, so an unknown action or scope does not compile. A
+    corpus that needs more fields extends this structure.
+
+    The IDs are plain strings, as elsewhere in this schema. Compiling does not
+    check that they name a record; that check belongs to the consumer. The
+    emitters do not read this structure yet. -/
+structure RuleFields (Action Scope : Type) where
+  /-- ID of the `NormativeStatement` that this record describes. -/
+  statement : String
+  action : Action
+  /-- What the rule is limited to. Empty when it names nothing. -/
+  appliesTo : List Scope := []
+  /-- Codes of the `Diagnostic`s that report a violation. -/
+  diagnosticCodes : List String := []
+  /-- ID of the `Invariant` that restates this rule. -/
+  invariantId : Option String := none
+  deriving Repr
+
 /-- A `:Derivation` — premise(s) + rule producing a (Normative)
     Statement. `appliesRule` is the IRI local part of an
     `InferenceRule` (e.g., `"modusPonens"`); premises and conclusion
